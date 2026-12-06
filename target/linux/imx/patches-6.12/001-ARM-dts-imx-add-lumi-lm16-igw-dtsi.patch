@@ -6,7 +6,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-lumi-lm16-igw.dtsi
-@@ -0,0 +1,324 @@
+@@ -0,0 +1,320 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -27,7 +27,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +	gpio-keys {
 +		compatible = "gpio-keys";
 +		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_btn0_key>;
++		pinctrl-0 = <&pinctrl_gpio_keys>;
 +
 +		button-0 {
 +			label = "btn0";
@@ -145,9 +145,9 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +		>;
 +	};
 +
-+	pinctrl_btn0_key: btn0grp {
++	pinctrl_gpio_keys: gpiokeysgrp {
 +		fsl,pins = <
-+			MX6UL_PAD_ENET2_RX_ER__GPIO2_IO15 0x000010b0
++			MX6UL_PAD_ENET2_RX_ER__GPIO2_IO15 0x32
 +		>;
 +	};
 +
@@ -310,10 +310,6 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +};
 +
 +&usbphy1 {
-+	fsl,tx-d-cal = <106>;
-+};
-+
-+&usbphy2 {
 +	fsl,tx-d-cal = <106>;
 +};
 +
