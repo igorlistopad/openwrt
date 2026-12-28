@@ -45,7 +45,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
  obj-$(CONFIG_SND_SOC_TLV320AIC23)	+= snd-soc-tlv320aic23.o
 --- /dev/null
 +++ b/sound/soc/codecs/tfa9882.c
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,113 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * tfa9882.c  --  TFA9882 ALSA SoC Audio driver
@@ -66,15 +66,10 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +static const struct snd_soc_dapm_widget tfa9882_dapm_widgets[] = {
 +	SND_SOC_DAPM_DAC("DAC", "Playback", SND_SOC_NOPM, 0, 0),
 +	SND_SOC_DAPM_OUTPUT("OUT"),
-+	/* Keep the legacy output names for existing DTBs. */
-+	SND_SOC_DAPM_OUTPUT("LINEVOUTL"),
-+	SND_SOC_DAPM_OUTPUT("LINEVOUTR"),
 +};
 +
 +static const struct snd_soc_dapm_route tfa9882_dapm_routes[] = {
 +	{ "OUT", NULL, "DAC" },
-+	{ "LINEVOUTL", NULL, "DAC" },
-+	{ "LINEVOUTR", NULL, "DAC" },
 +};
 +
 +static int tfa9882_set_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt)

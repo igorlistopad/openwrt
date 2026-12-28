@@ -52,18 +52,14 @@ uci commit network
 uci commit wireless
 ubus call network restart
 
-# Support LED names from both old and new device trees.
-led_suffix=
-[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
-
 # Blink yellow three times after resetting the network.
-led_set_attr "blue${led_suffix}" brightness 0
+led_set_attr blue:indicator brightness 0
 for i in 1 2 3; do
-	led_set_attr "red${led_suffix}" brightness 128
-	led_set_attr "green${led_suffix}" brightness 128
+	led_set_attr red:indicator brightness 128
+	led_set_attr green:indicator brightness 128
 	sleep 1
-	led_set_attr "red${led_suffix}" brightness 0
-	led_set_attr "green${led_suffix}" brightness 0
+	led_set_attr red:indicator brightness 0
+	led_set_attr green:indicator brightness 0
 	sleep 1
 done
 EOF
@@ -76,17 +72,13 @@ EOF
 firstboot -y || exit 1
 rm -rf /overlay/upper/.* /overlay/upper/*
 
-# Support LED names from both old and new device trees.
-led_suffix=
-[ -d /sys/class/leds/red:indicator ] && led_suffix=:indicator
-
 # Blink red three times after resetting the overlay.
-led_set_attr "green${led_suffix}" brightness 0
-led_set_attr "blue${led_suffix}" brightness 0
+led_set_attr green:indicator brightness 0
+led_set_attr blue:indicator brightness 0
 for i in 1 2 3; do
-	led_set_attr "red${led_suffix}" brightness 180
+	led_set_attr red:indicator brightness 180
 	sleep 1
-	led_set_attr "red${led_suffix}" brightness 0
+	led_set_attr red:indicator brightness 0
 	sleep 1
 done
 
