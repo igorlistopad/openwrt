@@ -10,7 +10,7 @@ board=$(board_name)
 case "$board" in
 aqara,zhwg11lm|\
 xiaomi,dgnwg05lm)
-	ubootenv_add_uci_config "/dev/mtd0" "0x2e0000" "0x20000" "0x20000" "4"
+	ubootenv_add_ubi_default
 	;;
 geniatech,gtw360)
 	ubootenv_add_uci_config "/dev/mmcblk1" "0x2fe000" "0x2000" "0x200"

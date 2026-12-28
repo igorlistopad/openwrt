@@ -4,6 +4,11 @@ RAMFS_COPY_BIN='blkid jffs2reset'
 
 enable_image_metadata_check() {
 	case "$(board_name)" in
+	aqara,zhwg11lm|\
+	xiaomi,dgnwg05lm)
+		RAMFS_COPY_BIN="$RAMFS_COPY_BIN fitblk fit_check_sign"
+		REQUIRE_IMAGE_METADATA=1
+		;;
 	technexion,imx7d-pico-pi)
 		REQUIRE_IMAGE_METADATA=1
 		;;
@@ -17,8 +22,7 @@ platform_check_image() {
 	case "$board" in
 	aqara,zhwg11lm|\
 	xiaomi,dgnwg05lm)
-		local platform_dir_name=$(echo $board | sed 's/,/_/g')
-		nand_do_platform_check $platform_dir_name $1
+		fit_check_image "$1"
 		return $?
 		;;
 	geniatech,gtw360 )
@@ -41,7 +45,7 @@ platform_do_upgrade() {
 	case "$board" in
 	aqara,zhwg11lm|\
 	xiaomi,dgnwg05lm)
-		nand_do_upgrade "$1"
+		fit_do_upgrade "$1"
 		;;
 	geniatech,gtw360 )
 	  platform_do_flash_fit "$1" "$board" "fitImageA" "$(platform_get_rootfs)"

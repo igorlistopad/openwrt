@@ -9,6 +9,9 @@ define Device/Default
   KERNEL_SUFFIX := -uImage
   KERNEL_NAME := zImage
   KERNEL := kernel-bin | uImage none
+ifeq ($(CONFIG_TARGET_ROOTFS_INITRAMFS_SEPARATE),y)
+  KERNEL_INITRAMFS :=
+endif
   KERNEL_LOADADDR := 0x80008000
   DTS_DIR := $(DTS_DIR)/nxp/imx
   IMAGES :=
@@ -48,7 +51,7 @@ define Device/technexion_imx7d-pico-pi
 endef
 TARGET_DEVICES += technexion_imx7d-pico-pi
 
-define Device/xiaomi_gateway-lumi
+define Device/lumi_lm16-igw
   DEVICE_PACKAGES := \
 	kmod-button-hotplug kmod-input-gpio-keys \
 	kmod-ledtrig-activity kmod-ledtrig-oneshot \
@@ -57,36 +60,46 @@ define Device/xiaomi_gateway-lumi
 	kmod-hid kmod-sound-core kmod-sound-soc-imx \
 	kmod-sound-soc-tfa9882 lumi-alsa-config \
 	wpa-supplicant ca-certificates hostapd \
-	nand-utils kobs-ng
-  UBOOT := xiaomi_dgnwg05lm
+	nand-utils kobs-ng fitblk
 
-  KERNEL_INSTALL := 0
-  KERNEL_NAME := zImage
-  KERNEL_SUFFIX := -zImage
-  KERNEL := kernel-bin
-  IMAGES := sysupgrade.bin dtb rootfs.bin
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-  IMAGE/rootfs.bin := append-rootfs
-  IMAGE/dtb := install-dtb
+  KERNEL_INSTALL :=
+  KERNEL_NAME := Image
+  KERNEL_SUFFIX := -kernel.bin
+  KERNEL := kernel-bin | gzip
+  KERNEL_INITRAMFS := kernel-bin | lzma | \
+	fit lzma $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb with-initrd | pad-to 64k
+  KERNEL_INITRAMFS_SUFFIX := -recovery.itb
+  UBOOTENV_IN_UBI := 1
+  IMAGES := sysupgrade.itb
+  IMAGE_SIZE := $$(shell expr 64 + $$(CONFIG_TARGET_ROOTFS_PARTSIZE))m
+  IMAGE/sysupgrade.itb := append-kernel | fit gzip $$(KDIR)/image-$$(firstword $$(DEVICE_DTS)).dtb external-with-rootfs | pad-rootfs | append-metadata
+ifeq ($(IB),)
+  ARTIFACTS := factory.ubi factory-no-recovery.ubi
+  ARTIFACT/factory.ubi := ubinize-image fit squashfs-sysupgrade.itb
+  ARTIFACT/factory-no-recovery.ubi := ubinize-image fit squashfs-sysupgrade.itb
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  RECOVERY_SIZE_MIB := 16
+  $(KDIR)/tmp/$$(DEVICE_IMG_PREFIX)-factory.ubi: override UBINIZE_PARTS := \
+	recovery=:$(KDIR)/tmp/$$(KERNEL_INITRAMFS_IMAGE)=$$(RECOVERY_SIZE_MIB)
+endif
 endef
 
 define Device/xiaomi_dgnwg05lm
-  $(Device/xiaomi_gateway-lumi)
   DEVICE_VENDOR := Xiaomi
   DEVICE_MODEL := DGNWG05LM
+  DEVICE_DTS := imx6ull-xiaomi-dgnwg05lm
+  $(Device/lumi_lm16-igw)
   DEVICE_PACKAGES += kmod-rtw88-8723bs rtl8723bs-bt-firmware \
 	kmod-bluetooth kmod-hci-uart bluez-daemon bluez-libs bluez-utils
-  DEVICE_DTS := \
-	imx6ull-xiaomi-dgnwg05lm
 endef
 TARGET_DEVICES += xiaomi_dgnwg05lm
 
 define Device/aqara_zhwg11lm
-  $(Device/xiaomi_gateway-lumi)
   DEVICE_VENDOR := Aqara
   DEVICE_MODEL := ZHWG11LM
+  DEVICE_DTS := imx6ull-aqara-zhwg11lm
+  $(Device/lumi_lm16-igw)
   DEVICE_PACKAGES += kmod-rtw88-8189es
-  DEVICE_DTS := \
-	imx6ull-aqara-zhwg11lm
 endef
 TARGET_DEVICES += aqara_zhwg11lm

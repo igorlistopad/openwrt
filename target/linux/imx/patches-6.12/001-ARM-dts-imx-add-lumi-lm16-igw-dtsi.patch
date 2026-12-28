@@ -6,7 +6,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 
 --- /dev/null
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-lumi-lm16-igw.dtsi
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,343 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
 +/dts-v1/;
@@ -16,6 +16,7 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +
 +/ {
 +	chosen {
++		rootdisk = <&ubi_fit_volume>;
 +		stdout-path = &uart1;
 +	};
 +
@@ -126,6 +127,29 @@ Signed-off-by: Igor Listopad <dev@listopad.email>
 +	nand-on-flash-bbt;
 +	fsl,use-minimum-ecc;
 +	status = "okay";
++
++	partitions {
++		compatible = "fixed-partitions";
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		partition@0 {
++			reg = <0x0 0x300000>;
++			label = "nandboot";
++		};
++
++		partition@300000 {
++			compatible = "linux,ubi";
++			reg = <0x300000 0xfd00000>;
++			label = "ubi";
++
++			volumes {
++				ubi_fit_volume: ubi-volume-fit {
++					volname = "fit";
++				};
++			};
++		};
++	};
 +};
 +
 +&i2c1 {

@@ -7,10 +7,10 @@
 
 include $(TOPDIR)/rules.mk
 
-PKG_VERSION:=2022.01
-PKG_RELEASE:=5
+PKG_VERSION:=2026.04
+PKG_RELEASE:=1
 
-PKG_HASH:=81b4543227db228c03f8a1bf5ddbc813b0bb8f6555ce46064ef721a6fc680413
+PKG_HASH:=ac7c04b8b7004923b00a4e5d6699c5df4d21233bac9fda690d8cfbc209fff2fd
 
 include $(INCLUDE_DIR)/u-boot.mk
 include $(INCLUDE_DIR)/package.mk
@@ -50,8 +50,8 @@ define U-Boot/wandboard
   BUILD_DEVICES:=wandboard_dual
 endef
 
-define U-Boot/xiaomi_dgnwg05lm
-  NAME:=Xiaomi/Aqara Lumi gateway
+define U-Boot/lumi_lm16_igw
+  NAME:=Lumi LM16-IGW
   BUILD_SUBTARGET:=cortexa7
   BUILD_DEVICES:=aqara_zhwg11lm xiaomi_dgnwg05lm
 endef
@@ -61,7 +61,7 @@ UBOOT_TARGETS := \
 	mx6cuboxi \
 	pico-pi-imx7d \
 	wandboard \
-	xiaomi_dgnwg05lm
+	lumi_lm16_igw
 
 UBOOT_MAKE_FLAGS += u-boot.imx
 
